@@ -19,7 +19,7 @@ ROLES: dict[str, list[list[str]]] = {
     "wire": [["wire"]],
     "spec_r_base": [["red_channel", "base_paint"], ["metallic", "base"]],
     "spec_g_base": [["green_channel", "base_paint"], ["roughness", "base"]],
-    "spec_b_base": [["blue_channel", "base_paint"], ["clearcoat", "base"]],
+    "spec_b_base": [["blue_channel", "base_paint"], ["clearcoat", "base"], ["blue_channel_clearcoat.png"]],
     "spec_r_parts": [["red_channel", "parts"], ["metallic", "parts"]],
     "spec_g_parts": [["green_channel", "parts"], ["roughness", "parts"]],
     "spec_b_parts": [["blue_channel", "parts"], ["clearcoat", "parts"]],

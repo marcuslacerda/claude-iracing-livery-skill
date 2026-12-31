@@ -82,6 +82,7 @@ Cars:
 | Porsche 911 GT3 Cup (992.2) | `porsche9922cup` | ✅ calibrated: 43 islands named, 12 zones, shark mouth and rear-bumper wrap |
 | Porsche 911 GT3 R (992) | `porsche992rgt3` | ✅ calibrated: 19 panels named, 20 zones, stripes continue on the front fenders |
 | Ford Mustang GT3 | `fordmustanggt3` | ✅ calibrated: 28 panels named, 19 zones, stripes continue on the front fenders |
+| McLaren 720S GT3 EVO | `mclaren720sgt3` | ✅ calibrated: 27 panels named, 19 zones |
 | Mazda MX-5 Cup (2016) | `mx5 mx52016` | ⚠️ islands computed (36), panel map to fill with screenshots |
 
 A new car takes one calibration session with the `calibrate` skill ([docs/new-car.md](docs/new-car.md))

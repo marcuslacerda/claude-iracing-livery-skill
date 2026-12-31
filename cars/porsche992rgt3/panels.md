@@ -1,47 +1,30 @@
-# Porsche 911 GT3 R (992) - panel map (car_id 169, CarPath `porsche992rgt3`)
+# Porsche 911 GT3 R (992): panel map (car_id 169, CarPath `porsche992rgt3`)
 
-Numbering = `islands_map.png` (template px, origin top-left). Confidence: ✅ confirmed in the sim with the
-islandtest paint; ⚠️ inferred from the template, confirm.
+Numbering = `islands_map.png` (template px, origin top-left). ✅ = seen in the sim with a labelled grid on every
+island, which also shows the reading direction. Offsets are read off screenshots, good to about 10-15 px.
 
-| # | Panel | bbox (x0,y0,x1,y1) | Conf. | Notes |
-|---|-------|--------------------|-------|-------|
-| 1 |  | 4,1 – 2047,2034 | ⚠️ |  |
-| 2 |  | 13,14 – 737,344 | ⚠️ |  |
-| 3 |  | 190,1017 – 777,1583 | ⚠️ |  |
-| 4 |  | 790,109 – 2040,372 | ⚠️ |  |
-| 5 |  | 16,801 – 184,1799 | ⚠️ |  |
-| 6 |  | 215,1454 – 819,1861 | ⚠️ |  |
-| 7 |  | 215,738 – 819,1146 | ⚠️ |  |
-| 8 |  | 981,287 – 1848,400 | ⚠️ |  |
-| 9 |  | 1536,678 – 2029,782 | ⚠️ |  |
-| 10 |  | 919,1053 – 1022,1546 | ⚠️ |  |
-| 11 |  | 253,1787 – 395,2034 | ⚠️ |  |
-| 12 |  | 22,386 – 434,469 | ⚠️ |  |
-| 13 |  | 445,386 – 856,469 | ⚠️ |  |
-| 14 |  | 683,1030 – 928,1571 | ⚠️ |  |
-| 15 |  | 40,1827 – 197,2028 | ⚠️ |  |
-| 16 |  | 67,485 – 749,585 | ⚠️ |  |
-| 17 |  | 1105,11 – 1724,90 | ⚠️ |  |
-| 18 |  | 1531,1967 – 1815,2025 | ⚠️ |  |
-| 19 |  | 7,609 – 395,794 | ⚠️ |  |
-| 20 |  | 358,1100 – 595,1499 | ⚠️ |  |
-| 21 |  | 1547,534 – 1715,631 | ⚠️ |  |
-| 22 |  | 496,597 – 714,707 | ⚠️ |  |
-| 23 |  | 496,1893 – 713,2003 | ⚠️ |  |
-| 24 |  | 1534,1869 – 1699,1948 | ⚠️ |  |
-| 25 |  | 298,1548 – 443,1658 | ⚠️ |  |
-| 26 |  | 298,942 – 443,1053 | ⚠️ |  |
-| 27 |  | 1252,68 – 1578,104 | ⚠️ |  |
-| 28 |  | 1847,1963 – 2009,2026 | ⚠️ |  |
-| 29 |  | 1326,757 – 1451,887 | ⚠️ |  |
-| 30 |  | 1326,1713 – 1451,1844 | ⚠️ |  |
-| 31 |  | 1227,349 – 1390,569 | ⚠️ |  |
-| 32 |  | 1729,416 – 1893,638 | ⚠️ |  |
-| 33 |  | 1798,1786 – 2037,1822 | ⚠️ |  |
-| 34 |  | 1043,1009 – 1533,1027 | ⚠️ |  |
-| 35 |  | 1043,1574 – 1533,1592 | ⚠️ |  |
-| 36 |  | 1527,669 – 2038,790 | ⚠️ |  |
+| # | Panel | bbox (x0,y0 – x1,y1) | Conf. | Notes |
+|---|-------|----------------------|-------|-------|
+| 1 | Catch-all | whole canvas | ✅ | Every panel without a closed green outline ends up here; the rows with a `clip` in car.toml cut the real panels out of it. |
+| 1 | Roof (`roof`) | 1000,1041 – 1465,1560 | ✅ | rear pillars continue behind it in the same UV band |
+| 1 | Left side: door, sill, rear quarter (`side_l`) | 787,1554 – 2018,2022 | ✅ | upright |
+| 1 | Right side (`side_r`) | 787,577 – 2020,1046 | ✅ | upside down, mirror of the left (y' = 2600 - y) |
+| 1 | Engine lid (`engine_lid`) | 1739,1085 – 2040,1515 | ✅ | reads from behind with rotate 90 |
+| 3 | Hood (`hood`) | 190,1017 – 777,1583 | ✅ | nose = small x, car left = large y |
+| 6 | Front fender, left (`fender_l`) | 215,1454 – 819,1861 | ✅ | car length = x + 57, height = y + 38 in side px |
+| 7 | Front fender, right (`fender_r`) | 215,738 – 819,1146 | ✅ | mirror of the left |
+| 5 | Front bumper with corners (`bumper_front`) | 16,801 – 184,1799 | ✅ | the ends wrap around to the wheel arches; smaller x = lower |
+| 10 | Windshield banner (`banner`) | 919,1053 – 1022,1546 | ✅ |  |
+| 2 | Rear wing (`wing`) | 13,14 – 737,344 | ✅ | y 170-341 = top face (trailing edge y 341), y 17-170 = underside; car left = small x; both read from behind with rotate 0 |
+| 4 | Rear bumper with corners (`bumper_rear`) | 790,109 – 2040,372 | ✅ | centreline x = 1415, car left = small x, upright |
+| 8 | Rear bumper, lower part (`bumper_rear_low`) | 981,287 – 1848,400 | ✅ | as above; the rear number sits at x 1634-1707, y 304-371 |
+| 17 | Ducktail edge (`ducktail_edge`) | 1105,11 – 1724,90 | ✅ |  |
+| 27 | Strip under the ducktail edge (`ducktail_strip`) | 1252,68 – 1578,104 | ✅ |  |
+| 1 | Wing endplate, outer left (`endplate_l`) | 1538,404 – 1726,518 | ✅ | needs rotate 180 |
+| 21 | Wing endplate, outer right (`endplate_r`) | 1547,534 – 1715,631 | ✅ | needs rotate 180 (both endplates do) |
+| 23 | Mirror, left (`mirror_l`) | 496,1893 – 713,2003 | ✅ |  |
+| 22 | Mirror, right (`mirror_r`) | 496,597 – 714,707 | ✅ |  |
+| 16 | Front intake surround (`grille_surround`) | 67,485 – 749,585 | ✅ | small x = car right |
+| 9, 11, 12, 13, 14, 15, 18, 19, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 35, 36 | Not located | see islands.json | ⚠️ | |
 
-## Validated in the sim
-
-- (date) islandtest round 1: ...
+Splitter, diffuser, wing mounts and fender louvers showed no test paint: the template's own texture wins there.

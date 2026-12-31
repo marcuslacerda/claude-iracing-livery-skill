@@ -1,4 +1,7 @@
-# Porsche 911 GT3 R (992) - calibration scaffold (fill as the islandtest screenshots come in; see docs/new-car.md)
+# Porsche 911 GT3 R (992): calibration (evidence per island in panels.md).
+#
+# Coordinates on the 2048x2048 template, origin top-left: nose = small x, car left = large y.
+# Left side upright, right side its mirror image drawn upside down: y' = 2600 - y.
 
 [car]
 slug = "porsche992rgt3"
@@ -8,75 +11,101 @@ name = "Porsche 911 GT3 R (992)"
 template_psd = "Porsche 992r GT3.psd"
 min_island_area = 6000
 size = 2048
-status = "islands"
+status = "calibrated"
 
 [axes]
-length = [0, 2048]        # TODO: x of the nose and of the tail on the side islands
-centre_y = 1024         # TODO: centreline y of the hood/roof band
+length = [200, 2010]
+centre_y = 1300
 
-# One entry per island found by `prepare` (id = number in islands_map.png, seed = a pixel inside it).
-# Rename them as the screenshots confirm what they are (roof, side_r, side_l, hood, wing ...).
+# name -> island number (as in islands_map.png) + a seed pixel inside it. `clip` = part of a bigger island.
 [islands]
-island_01 = { id = 1, seed = [1264, 1166] }   # bbox [4, 1, 2047, 2034], area 1622180
-island_02 = { id = 2, seed = [374, 178] }   # bbox [13, 14, 737, 344], area 239966
-island_03 = { id = 3, seed = [477, 1299] }   # bbox [190, 1017, 777, 1583], area 187009
-island_04 = { id = 4, seed = [1414, 212] }   # bbox [790, 109, 2040, 372], area 169113
-island_05 = { id = 5, seed = [114, 1299] }   # bbox [16, 801, 184, 1799], area 106113
-island_06 = { id = 6, seed = [535, 1632] }   # bbox [215, 1454, 819, 1861], area 91406
-island_07 = { id = 7, seed = [535, 966] }   # bbox [215, 738, 819, 1146], area 91304
-island_08 = { id = 8, seed = [1158, 337] }   # bbox [981, 287, 1848, 400], area 53366
-island_09 = { id = 9, seed = [1782, 730] }   # bbox [1536, 678, 2029, 782], area 49575
-island_10 = { id = 10, seed = [970, 1299] }   # bbox [919, 1053, 1022, 1546], area 49109
-island_11 = { id = 11, seed = [328, 1916] }   # bbox [253, 1787, 395, 2034], area 31157
-island_12 = { id = 12, seed = [227, 427] }   # bbox [22, 386, 434, 469], area 30618
-island_13 = { id = 13, seed = [651, 427] }   # bbox [445, 386, 856, 469], area 30586
-island_14 = { id = 14, seed = [760, 1471] }   # bbox [683, 1030, 928, 1571], area 31234
-island_15 = { id = 15, seed = [118, 1917] }   # bbox [40, 1827, 197, 2028], area 26152
-island_16 = { id = 16, seed = [133, 540] }   # bbox [67, 485, 749, 585], area 25705
-island_17 = { id = 17, seed = [1414, 41] }   # bbox [1105, 11, 1724, 90], area 20794
-island_18 = { id = 18, seed = [1672, 1995] }   # bbox [1531, 1967, 1815, 2025], area 16806
-island_19 = { id = 19, seed = [164, 623] }   # bbox [7, 609, 395, 794], area 22856
-island_20 = { id = 20, seed = [388, 1246] }   # bbox [358, 1100, 595, 1499], area 17924
-island_21 = { id = 21, seed = [1626, 586] }   # bbox [1547, 534, 1715, 631], area 14475
-island_22 = { id = 22, seed = [615, 647] }   # bbox [496, 597, 714, 707], area 13832
-island_23 = { id = 23, seed = [616, 1952] }   # bbox [496, 1893, 713, 2003], area 13893
-island_24 = { id = 24, seed = [1616, 1908] }   # bbox [1534, 1869, 1699, 1948], area 13271
-island_25 = { id = 25, seed = [368, 1601] }   # bbox [298, 1548, 443, 1658], area 12637
-island_26 = { id = 26, seed = [368, 997] }   # bbox [298, 942, 443, 1053], area 12624
-island_27 = { id = 27, seed = [1414, 86] }   # bbox [1252, 68, 1578, 104], area 11268
-island_28 = { id = 28, seed = [1927, 1994] }   # bbox [1847, 1963, 2009, 2026], area 10423
-island_29 = { id = 29, seed = [1392, 824] }   # bbox [1326, 757, 1451, 887], area 9574
-island_30 = { id = 30, seed = [1392, 1775] }   # bbox [1326, 1713, 1451, 1844], area 9551
-island_31 = { id = 31, seed = [1349, 373] }   # bbox [1227, 349, 1390, 569], area 10749
-island_32 = { id = 32, seed = [1851, 441] }   # bbox [1729, 416, 1893, 638], area 10743
-island_33 = { id = 33, seed = [1917, 1803] }   # bbox [1798, 1786, 2037, 1822], area 8871
-island_34 = { id = 34, seed = [1289, 1018] }   # bbox [1043, 1009, 1533, 1027], area 9249
-island_35 = { id = 35, seed = [1289, 1582] }   # bbox [1043, 1574, 1533, 1592], area 9213
-island_36 = { id = 36, seed = [1551, 679] }   # bbox [1527, 669, 2038, 790], area 10488
+roof            = { id = 1, seed = [1281, 1299], clip = [1000, 1041, 1465, 1560] }
+side_l          = { id = 1, seed = [1073, 1832], clip = [787, 1554, 2018, 2022] }
+side_r          = { id = 1, seed = [1004, 765], clip = [787, 577, 2020, 1046] }
+engine_lid      = { id = 1, seed = [1865, 1300], clip = [1739, 1085, 2040, 1515] }
+hood            = { id = 3, seed = [581, 1300] }
+fender_l        = { id = 6, seed = [531, 1628] }
+fender_r        = { id = 7, seed = [530, 972] }
+bumper_front    = { id = 5, seed = [94, 936] }
+banner          = { id = 10, seed = [971, 1112] }
+wing            = { id = 2, seed = [178, 179] }
+bumper_rear     = { id = 4, seed = [1879, 234] }
+bumper_rear_low = { id = 8, seed = [1158, 337] }
+ducktail_edge   = { id = 17, seed = [1407, 31] }
+ducktail_strip  = { id = 27, seed = [1277, 86] }
+endplate_l      = { id = 1, seed = [1653, 461], clip = [1538, 404, 1726, 518] }
+endplate_r      = { id = 21, seed = [1597, 583] }
+mirror_l        = { id = 23, seed = [664, 1950] }
+mirror_r        = { id = 22, seed = [665, 650] }
+grille_surround = { id = 16, seed = [133, 540] }
 
 [groups]
-# tail = ["..."]
+wing_all = ["wing", "endplate_l", "endplate_r"]
+mirrors = ["mirror_l", "mirror_r"]
+fenders = ["fender_l", "fender_r"]
+tail = ["wing", "endplate_l", "endplate_r", "bumper_rear", "bumper_rear_low", "ducktail_edge", "ducktail_strip"]
+accent = ["wing", "endplate_l", "endplate_r", "mirror_l", "mirror_r"]
 
-# [[fixups]]
-# targets = "tail"
-# sample = [x, y]
+# Islands whose UV position is not where they are on the car: copy the base colour sampled at `sample` (x, y).
+[[fixups]]
+targets = "tail"    # tail parts are spread over the whole width of the UV -> tail colour
+sample = [1950, 1300]
+[[fixups]]
+targets = "mirrors"    # mirrors -> door colour
+sample = [880, 1300]
+[[fixups]]
+targets = ["grille_surround"]    # intake surround -> nose colour
+sample = [120, 1300]
 
 [sides]
-# x_range = [190, 1840]
-# [sides.R]
-# island = "side_r"
-# sill = 633
-# belt = 1149
-# louver = "louver_r"
-# car_down_y = -1
-# [sides.L] ...
+x_range = [230, 2006]
+louver_offset = [-57, -38]    # the fender is a separate island: side art continues on it with this shift
+[sides.R]
+island = "side_r"
+sill = 590
+belt = 950
+louver = "fender_r"
+car_down_y = -1
+[sides.L]
+island = "side_l"
+sill = 2010
+belt = 1650
+louver = "fender_l"
+car_down_y = 1
 
+# centre = template px; rotate = degrees CCW so the art reads correctly on the car; max = fit box (w, h) in px.
 [zones]
-# hood = { centre = [x, y], rotate = -90, max = [430, 140] }
-# doors_low_r = { centre = [x, y], rotate = 180, max = [280, 110], car_down_y = -1 }
+hood               = { centre = [300, 1300], rotate = -90, max = [340, 84], note = "front half, reads from the front" }
+hood_rear          = { centre = [612, 1300], rotate = -90, max = [180, 90], note = "below the windshield" }
+roof               = { centre = [1230, 1300], rotate = -90, max = [400, 380] }
+banner             = { centre = [970, 1300], rotate = -90, max = [440, 60], note = "windshield banner" }
+door_r             = { centre = [1160, 778], rotate = 180, max = [320, 120], car_down_y = -1, note = "below and behind the handle (x 1200-1290, y ~1750)" }
+door_l             = { centre = [1160, 1822], rotate = 0, max = [320, 120], car_down_y = 1 }
+door_low_r         = { centre = [1152, 768], rotate = 180, max = [300, 100], car_down_y = -1 }
+door_low_l         = { centre = [1152, 1832], rotate = 0, max = [300, 100], car_down_y = 1 }
+quarter_r          = { centre = [1627, 883], rotate = 180, max = [200, 50], car_down_y = -1, note = "box from the template's sponsor block, not yet seen with art" }
+quarter_l          = { centre = [1627, 1717], rotate = 0, max = [200, 50], car_down_y = 1 }
+wing_centre        = { centre = [376, 254], rotate = 0, max = [300, 110], note = "between the mounts (at ~25% and ~75% of the span)" }
+wing_left          = { centre = [100, 254], rotate = 0, max = [140, 90], note = "box from the template's sponsor block, not yet seen with art" }
+wing_right         = { centre = [652, 254], rotate = 0, max = [140, 90], note = "box from the template's sponsor block, not yet seen with art" }
+wing_under         = { centre = [376, 60], rotate = 0, max = [300, 86], note = "underside: what a following car sees" }
+endplate_l         = { centre = [1635, 461], rotate = 180, max = [116, 70], car_down_y = -1 }
+endplate_r         = { centre = [1629, 583], rotate = 180, max = [116, 70], car_down_y = -1 }
+rear_bumper_centre = { centre = [1415, 202], rotate = 0, max = [300, 38], note = "upright, reads from behind" }
+number_r           = { centre = [918, 804], rotate = 180, max = [98, 70], car_down_y = -1, note = "keep-out: the sim stamps the start number here" }
+number_l           = { centre = [918, 1796], rotate = 0, max = [98, 70], car_down_y = 1 }
+number_hood        = { centre = [502, 1301], rotate = -90, max = [98, 70], note = "keep-out: the sim stamps the start number here" }
 
 [pairs]
-# doors_low = ["door_low_r", "door_low_l"]
+doors = ["door_r", "door_l"]
+doors_low = ["door_low_r", "door_low_l"]
+quarters = ["quarter_r", "quarter_l"]
+number = ["number_r", "number_l"]
+wing_ends = ["wing_left", "wing_right"]
+endplates = ["endplate_l", "endplate_r"]
 
 [preview_crops]
-# hood = [x0, y0, x1, y1]
+hood = [190, 1010, 790, 1590]
+door_left = [800, 1600, 1520, 2030]
+wing = [0, 0, 760, 350]
+rear = [790, 0, 2040, 400]

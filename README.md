@@ -80,7 +80,7 @@ Cars:
 | Car | CarPath | Status |
 |---|---|---|
 | Porsche 911 GT3 Cup (992.2) | `porsche9922cup` | ✅ calibrated: 43 islands named, 12 zones, shark mouth and rear-bumper wrap |
-| Porsche 911 GT3 R (992) | `porsche992rgt3` | ⚠️ islands computed (36), panel map to fill with screenshots |
+| Porsche 911 GT3 R (992) | `porsche992rgt3` | ✅ calibrated: 19 panels named, 20 zones, stripes continue on the front fenders |
 | Mazda MX-5 Cup (2016) | `mx5 mx52016` | ⚠️ islands computed (36), panel map to fill with screenshots |
 
 A new car takes one calibration session with the `calibrate` skill ([docs/new-car.md](docs/new-car.md))

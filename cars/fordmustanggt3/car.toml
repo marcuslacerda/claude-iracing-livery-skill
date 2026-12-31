@@ -1,0 +1,123 @@
+# Ford Mustang GT3: calibration (evidence per island in panels.md).
+#
+# Coordinates on the 2048x2048 template, origin top-left: nose = small x, car left = large y.
+# Left side upright, right side its mirror image drawn upside down: y' = 2048 - y.
+
+[car]
+slug = "fordmustanggt3"
+car_path = "fordmustanggt3"
+car_id = 185
+name = "Ford Mustang GT3"
+template_psd = "Ford Mustang GT3.psd"
+min_island_area = 6000
+size = 2048
+status = "calibrated"
+
+[axes]
+length = [60, 2040]
+centre_y = 1024
+
+# name -> island number (as in islands_map.png) + a seed pixel inside it. `clip` = part of a bigger island.
+[islands]
+side_l        = { id = 2, seed = [1214, 1637] }
+side_r        = { id = 3, seed = [1216, 409] }
+hood          = { id = 4, seed = [771, 1023] }
+nose_edge     = { id = 22, seed = [319, 993] }
+roof          = { id = 5, seed = [1273, 1025] }
+banner        = { id = 11, seed = [984, 995] }
+deck_lid      = { id = 6, seed = [1695, 956] }
+bumper_front  = { id = 7, seed = [112, 651] }
+splitter      = { id = 14, seed = [236, 1021] }
+fender_l      = { id = 12, seed = [470, 1747] }
+fender_r      = { id = 13, seed = [470, 299] }
+fender_vent_l = { id = 30, seed = [118, 1742] }
+fender_vent_r = { id = 29, seed = [118, 304] }
+corner_l      = { id = 19, seed = [1929, 1656] }
+corner_r      = { id = 18, seed = [1929, 390] }
+bumper_rear   = { id = 10, seed = [1930, 1280] }
+plate_panel   = { id = 31, seed = [2008, 935] }
+rear_apron    = { id = 15, seed = [1141, 89] }
+wing          = { id = 9, seed = [802, 1957] }
+wing_under    = { id = 8, seed = [1410, 1953] }
+endplate_l    = { id = 36, seed = [1638, 1752] }
+endplate_r    = { id = 35, seed = [1632, 294] }
+endplate_in_l = { id = 38, seed = [1697, 1643] }
+endplate_in_r = { id = 37, seed = [1693, 404] }
+mirror_l      = { id = 39, seed = [1194, 1414] }
+mirror_r      = { id = 40, seed = [1195, 628] }
+hood_vent_l   = { id = 25, seed = [530, 1383] }
+hood_vent_r   = { id = 26, seed = [531, 663] }
+
+[groups]
+wing_all = ["wing", "wing_under", "endplate_l", "endplate_r", "endplate_in_l", "endplate_in_r"]
+mirrors = ["mirror_l", "mirror_r"]
+fenders = ["fender_l", "fender_r"]
+fender_vents = ["fender_vent_l", "fender_vent_r"]
+tail = ["wing", "wing_under", "endplate_l", "endplate_r", "endplate_in_l", "endplate_in_r", "rear_apron"]
+accent = ["wing", "wing_under", "endplate_l", "endplate_r", "endplate_in_l", "endplate_in_r", "mirror_l", "mirror_r"]
+
+# Islands whose UV position is not where they are on the car: copy the base colour sampled at `sample` (x, y).
+[[fixups]]
+targets = "tail"    # wing and apron sit in the middle of the UV -> tail colour
+sample = [2000, 1024]
+[[fixups]]
+targets = "mirrors"    # mirrors -> front door colour
+sample = [950, 1024]
+[[fixups]]
+targets = "fenders"    # fenders are drawn 323 px too far forward -> their real place
+sample = [620, 1024]
+[[fixups]]
+targets = "fender_vents"    # same, 661 px
+sample = [770, 1024]
+
+[sides]
+x_range = [330, 2040]
+louver_offset = [-323, 72]    # the fender is a separate island: side art continues on it with this shift
+[sides.R]
+island = "side_r"
+sill = 194
+belt = 588
+louver = "fender_r"
+car_down_y = -1
+[sides.L]
+island = "side_l"
+sill = 1854
+belt = 1460
+louver = "fender_l"
+car_down_y = 1
+
+# centre = template px; rotate = degrees CCW so the art reads correctly on the car; max = fit box (w, h) in px.
+[zones]
+hood        = { centre = [828, 1024], rotate = -90, max = [290, 120], note = "between the openings and the windshield, reads from the front" }
+hood_nose   = { centre = [420, 1024], rotate = -90, max = [280, 90], note = "ahead of the openings" }
+roof        = { centre = [1276, 1024], rotate = -90, max = [400, 380], note = "crosses the hatch on the car's left" }
+door_r      = { centre = [1190, 428], rotate = 180, max = [210, 110], car_down_y = -1 }
+door_l      = { centre = [1190, 1620], rotate = 0, max = [210, 110], car_down_y = 1 }
+door_low_r  = { centre = [1240, 410], rotate = 180, max = [300, 100], car_down_y = -1, note = "below the handle (x 1295-1415, y 1530-1565)" }
+door_low_l  = { centre = [1240, 1638], rotate = 0, max = [300, 100], car_down_y = 1 }
+quarter_r   = { centre = [1680, 531], rotate = 180, max = [260, 50], car_down_y = -1, note = "box from the template's sponsor block, not yet seen with art" }
+quarter_l   = { centre = [1680, 1517], rotate = 0, max = [260, 50], car_down_y = 1 }
+wing_centre = { centre = [963, 1950], rotate = 180, max = [340, 110], car_down_y = -1, note = "between the mounts" }
+wing_left   = { centre = [1238, 1950], rotate = 180, max = [130, 110], car_down_y = -1, note = "not yet seen with art" }
+wing_right  = { centre = [690, 1950], rotate = 180, max = [130, 110], car_down_y = -1, note = "not yet seen with art" }
+wing_under  = { centre = [1678, 1964], rotate = 180, max = [300, 90], car_down_y = -1, note = "underside: what a following car sees" }
+endplate_l  = { centre = [1665, 1754], rotate = 0, max = [120, 60] }
+endplate_r  = { centre = [1665, 294], rotate = 180, max = [120, 60], car_down_y = -1 }
+deck_drop   = { centre = [1768, 1024], rotate = 90, max = [290, 37], note = "rear-facing drop between the tail lights: the only free spot for a wordmark at the back" }
+number_r    = { centre = [1014, 450], rotate = 180, max = [96, 70], car_down_y = -1, note = "keep-out: the sim stamps the start number here" }
+number_l    = { centre = [1014, 1598], rotate = 0, max = [96, 70], car_down_y = 1 }
+number_hood = { centre = [710, 1025], rotate = -90, max = [96, 70], note = "keep-out: the sim stamps the start number here" }
+
+[pairs]
+doors = ["door_r", "door_l"]
+doors_low = ["door_low_r", "door_low_l"]
+quarters = ["quarter_r", "quarter_l"]
+number = ["number_r", "number_l"]
+wing_ends = ["wing_left", "wing_right"]
+endplates = ["endplate_l", "endplate_r"]
+
+[preview_crops]
+hood = [330, 690, 970, 1360]
+door_left = [740, 1300, 1520, 1870]
+wing = [610, 1870, 2040, 2040]
+rear = [1480, 750, 2040, 1390]

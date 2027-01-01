@@ -1,0 +1,122 @@
+# Chevrolet Corvette Z06 GT3.R: calibration (evidence per island in panels.md).
+#
+# Coordinates on the 2048x2048 template, origin top-left: nose = small x, car left = large y.
+# Left side upright, right side its mirror image drawn upside down: y' = 2716 - y.
+
+[car]
+slug = "chevyvettez06rgt3"
+car_path = "chevyvettez06rgt3"
+car_id = 184
+name = "Chevrolet Corvette Z06 GT3.R"
+template_psd = "Chevrolet Corvette Z06 GT3r.psd"
+min_island_area = 6000
+size = 2048
+status = "calibrated"
+
+[axes]
+length = [3, 1965]
+centre_y = 1358
+
+# name -> island number (as in islands_map.png) + a seed pixel inside it. `clip` = part of a bigger island.
+[islands]
+side_l         = { id = 5, seed = [844, 1818] }
+side_r         = { id = 4, seed = [841, 899] }
+quarter_l      = { id = 6, seed = [1583, 1797] }
+quarter_r      = { id = 1, seed = [1579, 920], clip = [889, 678, 1951, 1047] }
+corner_l       = { id = 32, seed = [1949, 1811] }
+corner_r       = { id = 31, seed = [1949, 905] }
+fender_l       = { id = 14, seed = [546, 1706] }
+fender_r       = { id = 13, seed = [546, 1011] }
+front_corner_l = { id = 21, seed = [428, 1855] }
+front_corner_r = { id = 23, seed = [428, 863] }
+nose           = { id = 10, seed = [90, 1308] }
+hood           = { id = 11, seed = [243, 1239] }
+hood_opening   = { id = 12, seed = [462, 1359] }
+splitter       = { id = 16, seed = [405, 394] }
+banner         = { id = 18, seed = [802, 1160] }
+roof           = { id = 3, seed = [1052, 1310] }
+engine_cover   = { id = 2, seed = [1692, 1426] }
+rear_edge      = { id = 30, seed = [1827, 1245] }
+bumper_rear    = { id = 7, seed = [1886, 268] }
+plate_panel    = { id = 25, seed = [1510, 261] }
+exhaust_panel  = { id = 20, seed = [1901, 1304] }
+wing           = { id = 9, seed = [788, 557] }
+wing_under     = { id = 8, seed = [1693, 560] }
+endplate_l     = { id = 45, seed = [1049, 135] }
+endplate_r     = { id = 48, seed = [890, 47] }
+endplate_in_a  = { id = 46, seed = [890, 135] }
+endplate_in_b  = { id = 47, seed = [1050, 47] }
+mirror_l       = { id = 1, seed = [1778, 1845], clip = [1695, 1790, 1896, 1904] }
+mirror_r       = { id = 1, seed = [1777, 872], clip = [1695, 813, 1896, 927] }
+
+[groups]
+wing_all = ["wing", "wing_under", "endplate_l", "endplate_r", "endplate_in_a", "endplate_in_b"]
+mirrors = ["mirror_l", "mirror_r"]
+quarters = ["quarter_l", "quarter_r"]
+fenders = ["fender_l", "fender_r"]
+tail = ["wing", "wing_under", "endplate_l", "endplate_r", "endplate_in_a", "endplate_in_b", "bumper_rear", "plate_panel"]
+accent = ["wing", "wing_under", "endplate_l", "endplate_r", "endplate_in_a", "endplate_in_b", "mirror_l", "mirror_r"]
+
+# Islands whose UV position is not where they are on the car: copy the base colour sampled at `sample` (x, y).
+[[fixups]]
+targets = "tail"    # wing and rear bumper are spread over the UV -> tail colour
+sample = [1940, 1358]
+[[fixups]]
+targets = ["splitter"]    # splitter -> nose colour
+sample = [40, 1358]
+[[fixups]]
+targets = "mirrors"    # mirrors -> door colour
+sample = [900, 1358]
+
+[sides]
+x_range = [645, 1715]
+louver_offset = [237, 35]    # the rear quarter is its own island: side art continues on it with this shift
+[sides.R]
+island = "side_r"
+sill = 756
+belt = 1026
+louver = "quarter_r"
+car_down_y = -1
+[sides.L]
+island = "side_l"
+sill = 1960
+belt = 1690
+louver = "quarter_l"
+car_down_y = 1
+
+# centre = template px; rotate = degrees CCW so the art reads correctly on the car; max = fit box (w, h) in px.
+[zones]
+hood               = { centre = [523, 1358], rotate = -90, max = [240, 90], note = "inside the hood opening, reads from the front" }
+hood_nose          = { centre = [222, 1358], rotate = -90, max = [165, 56], note = "between the seam and the opening" }
+roof               = { centre = [1068, 1358], rotate = -90, max = [300, 240] }
+door_r             = { centre = [1112, 920], rotate = 180, max = [216, 120], car_down_y = -1, note = "between the number and the air intake (x ~1222)" }
+door_l             = { centre = [1112, 1796], rotate = 0, max = [216, 120], car_down_y = 1 }
+door_low_r         = { centre = [1112, 910], rotate = 180, max = [210, 100], car_down_y = -1 }
+door_low_l         = { centre = [1112, 1806], rotate = 0, max = [210, 100], car_down_y = 1 }
+quarter_r          = { centre = [1563, 886], rotate = 180, max = [100, 60], car_down_y = -1, note = "between the air intake and the rear wheel" }
+quarter_l          = { centre = [1563, 1830], rotate = 0, max = [100, 60], car_down_y = 1 }
+wing_centre        = { centre = [1046, 558], rotate = 180, max = [300, 110], car_down_y = -1 }
+wing_left          = { centre = [1290, 558], rotate = 180, max = [130, 90], car_down_y = -1, note = "not yet seen with art" }
+wing_right         = { centre = [795, 558], rotate = 180, max = [130, 90], car_down_y = -1, note = "not yet seen with art" }
+wing_under         = { centre = [1710, 529], rotate = 0, max = [300, 76], note = "underside: what a following car sees" }
+endplate_l         = { centre = [1071, 122], rotate = 0, max = [80, 50], note = "behind the bolts (x 998 and 1026)" }
+endplate_r         = { centre = [874, 38], rotate = 0, max = [56, 44], note = "behind the bolts (x 914 and 942)" }
+rear_bumper_centre = { centre = [1580, 70], rotate = 0, max = [210, 26], note = "between the brake light and the plate panel" }
+number_r           = { centre = [938, 901], rotate = 183, max = [98, 74], car_down_y = -1, note = "keep-out: the sim stamps the start number here, tilted by about 3 degrees" }
+number_l           = { centre = [938, 1815], rotate = 3, max = [98, 74], car_down_y = 1 }
+number_hood        = { centre = [389, 1587], rotate = -102, max = [100, 74], note = "keep-out: the sim stamps the start number here" }
+number_rear        = { centre = [1522, 259], rotate = 0, max = [64, 54], note = "keep-out: the sim stamps the start number here" }
+
+[pairs]
+doors = ["door_r", "door_l"]
+doors_low = ["door_low_r", "door_low_l"]
+quarters = ["quarter_r", "quarter_l"]
+number = ["number_r", "number_l"]
+wing_ends = ["wing_left", "wing_right"]
+endplates = ["endplate_l", "endplate_r"]
+
+[preview_crops]
+hood = [0, 940, 660, 1780]
+door_left = [640, 1620, 1970, 2045]
+wing = [700, 460, 2047, 650]
+rear = [1130, 0, 2040, 385]

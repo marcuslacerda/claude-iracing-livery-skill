@@ -1,0 +1,125 @@
+# BMW M Hybrid V8: calibration (evidence per island in panels.md).
+#
+# Coordinates on the 2048x2048 template, origin top-left: nose = small x, car left = large y.
+# Left side upright, right side its mirror image drawn upside down: y' = 2240 - y.
+
+[car]
+slug = "bmwlmdh"
+car_path = "bmwlmdh"
+car_id = 159
+name = "BMW M Hybrid V8"
+template_psd = "BMW M Hybrid V8.psd"
+min_island_area = 6000
+size = 2048
+status = "calibrated"
+
+[axes]
+length = [105, 2045]
+centre_y = 1120
+
+# name -> island number (as in islands_map.png) + a seed pixel inside it. `clip` = part of a bigger island.
+[islands]
+side_l        = { id = 1, seed = [1332, 1700], clip = [788, 1430, 1908, 1888] }
+side_r        = { id = 1, seed = [1332, 539], clip = [788, 350, 1908, 808] }
+corner_l      = { id = 23, seed = [1959, 1823] }
+corner_r      = { id = 24, seed = [1959, 407] }
+wheel_panel_l = { id = 27, seed = [714, 1619] }
+wheel_panel_r = { id = 26, seed = [714, 620] }
+wheel_arch_l  = { id = 46, seed = [624, 1534] }
+wheel_arch_r  = { id = 47, seed = [626, 706] }
+fender_l      = { id = 21, seed = [364, 1720] }
+fender_r      = { id = 20, seed = [364, 520] }
+nose          = { id = 25, seed = [225, 862] }
+hood          = { id = 2, seed = [311, 1029] }
+hood_panel    = { id = 9, seed = [493, 1041] }
+kidney_l      = { id = 30, seed = [122, 1194] }
+kidney_r      = { id = 31, seed = [124, 1017] }
+banner        = { id = 32, seed = [943, 1238] }
+cabin         = { id = 1, seed = [1186, 1119], clip = [787, 821, 1995, 1442] }
+roof_scoop    = { id = 6, seed = [1730, 1120] }
+deck_l        = { id = 12, seed = [1949, 1473] }
+deck_r        = { id = 11, seed = [1949, 767] }
+fender_top_l  = { id = 8, seed = [1020, 1962] }
+fender_top_r  = { id = 7, seed = [1020, 278] }
+fender_in_l   = { id = 14, seed = [1795, 1964] }
+fender_in_r   = { id = 15, seed = [1799, 276] }
+fin           = { id = 3, seed = [472, 263] }
+fin_end       = { id = 1, seed = [669, 103], clip = [578, 18, 819, 512] }
+wing          = { id = 4, seed = [219, 1877] }
+wing_flap     = { id = 5, seed = [181, 1997] }
+endplate_l    = { id = 19, seed = [1234, 129] }
+endplate_r    = { id = 18, seed = [1875, 128] }
+endplate_in_l = { id = 17, seed = [1713, 140] }
+endplate_in_r = { id = 16, seed = [1403, 139] }
+mirror_l      = { id = 42, seed = [750, 1202] }
+mirror_r      = { id = 41, seed = [750, 1037] }
+
+[groups]
+wing_all = ["wing", "wing_flap", "endplate_l", "endplate_r", "endplate_in_l", "endplate_in_r"]
+fins = ["fin", "fin_end"]
+fender_tops = ["fender_top_l", "fender_top_r"]
+mirrors = ["mirror_l", "mirror_r"]
+tail = ["wing", "wing_flap", "endplate_l", "endplate_r", "endplate_in_l", "endplate_in_r", "fin", "fin_end"]
+accent = ["wing", "wing_flap", "endplate_l", "endplate_r", "endplate_in_l", "endplate_in_r", "mirror_l", "mirror_r"]
+
+# Islands whose UV position is not where they are on the car: copy the base colour sampled at `sample` (x, y).
+[[fixups]]
+targets = "tail"    # wing and fin sit in the nose half of the UV -> tail colour
+sample = [1950, 1120]
+[[fixups]]
+targets = "fender_tops"    # drawn too far forward -> their real place
+sample = [1650, 1120]
+
+[sides]
+x_range = [800, 1900]
+louver_offset = [-129, -152]    # the panel behind the front wheel is its own island: side art continues on it with this shift
+[sides.R]
+island = "side_r"
+sill = 364
+belt = 640
+louver = "wheel_panel_r"
+car_down_y = -1
+[sides.L]
+island = "side_l"
+sill = 1876
+belt = 1600
+louver = "wheel_panel_l"
+car_down_y = 1
+
+# centre = template px; rotate = degrees CCW so the art reads correctly on the car; max = fit box (w, h) in px.
+[zones]
+hood           = { centre = [322, 1120], rotate = -90, max = [220, 104], note = "reads from the front" }
+hood_nose      = { centre = [233, 1120], rotate = -90, max = [50, 40], note = "small mark between the kidneys" }
+roof           = { centre = [1085, 1120], rotate = -90, max = [180, 140], note = "not yet seen with art" }
+door_r         = { centre = [1296, 467], rotate = 180, max = [314, 100], car_down_y = -1, note = "flank behind the number; the car has no door panel here" }
+door_l         = { centre = [1296, 1773], rotate = 0, max = [314, 100], car_down_y = 1 }
+door_low_r     = { centre = [1296, 462], rotate = 180, max = [300, 84], car_down_y = -1 }
+door_low_l     = { centre = [1296, 1778], rotate = 0, max = [300, 84], car_down_y = 1 }
+fin_l          = { centre = [400, 338], rotate = 0, max = [204, 76] }
+fin_r          = { centre = [400, 190], rotate = 180, max = [204, 76], car_down_y = -1 }
+engine_cover_l = { centre = [1222, 1381], rotate = 0, max = [154, 40], note = "below the window" }
+engine_cover_r = { centre = [1560, 880], rotate = 180, max = [144, 38], car_down_y = -1, note = "behind the window, which reaches lower on this side" }
+wing_left      = { centre = [388, 1904], rotate = 0, max = [132, 44], note = "the fin splits the wing, so art goes left and right of it; the flap hides everything below y ~1926" }
+wing_right     = { centre = [553, 1904], rotate = 0, max = [132, 44], note = "right of the fin" }
+endplate_l     = { centre = [1248, 131], rotate = -90, max = [104, 70] }
+endplate_r     = { centre = [1894, 131], rotate = 90, max = [104, 70] }
+rear_deck_l    = { centre = [1950, 1481], rotate = 90, max = [170, 60], note = "left of the fin, reads from behind" }
+rear_deck_r    = { centre = [1950, 759], rotate = 90, max = [170, 60], note = "right of the fin" }
+number_r       = { centre = [958, 400], rotate = 180, max = [92, 66], car_down_y = -1, note = "keep-out: the sim stamps the start number here" }
+number_l       = { centre = [958, 1840], rotate = 0, max = [92, 66], car_down_y = 1 }
+number_hood    = { centre = [500, 1120], rotate = -90, max = [90, 66], note = "keep-out: the sim stamps the start number here" }
+
+[pairs]
+doors = ["door_r", "door_l"]
+doors_low = ["door_low_r", "door_low_l"]
+number = ["number_r", "number_l"]
+wing_ends = ["wing_left", "wing_right"]
+endplates = ["endplate_l", "endplate_r"]
+fins = ["fin_l", "fin_r"]
+rear_deck = ["rear_deck_l", "rear_deck_r"]
+
+[preview_crops]
+hood = [70, 700, 860, 1540]
+flank_left = [780, 1420, 2045, 1915]
+wing = [120, 1765, 830, 2045]
+fin = [60, 40, 830, 490]

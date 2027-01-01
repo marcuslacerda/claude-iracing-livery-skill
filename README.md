@@ -80,7 +80,24 @@ Cars:
 | Car | CarPath | Status |
 |---|---|---|
 | Porsche 911 GT3 Cup (992.2) | `porsche9922cup` | ✅ calibrated: 43 islands named, 12 zones, shark mouth and rear-bumper wrap |
-| Porsche 911 GT3 R (992) | `porsche992rgt3` | ⚠️ islands computed (36), panel map to fill with screenshots |
+| Porsche 911 GT3 R (992) | `porsche992rgt3` | ✅ calibrated: 19 panels named, 20 zones, stripes continue on the front fenders |
+| Ford Mustang GT3 | `fordmustanggt3` | ✅ calibrated: 28 panels named, 19 zones, stripes continue on the front fenders |
+| McLaren 720S GT3 EVO | `mclaren720sgt3` | ✅ calibrated: 27 panels named, 19 zones |
+| Mercedes-AMG GT3 2020 | `mercedesamgevogt3` | ✅ calibrated: 21 panels named, 20 zones |
+| Cadillac V-Series.R GTP | `cadillacvseriesrgtp` | ✅ calibrated: 23 panels named, 22 zones (no `wing_centre`: the fin splits the wing) |
+| Acura NSX GT3 EVO 22 | `acuransxevo22gt3` | ✅ calibrated: 23 panels named, 20 zones, stripes continue on the rear quarters |
+| Aston Martin Vantage GT3 EVO | `amvantageevogt3` | ✅ calibrated: 29 panels named, 20 zones |
+| Audi R8 LMS GT3 EVO II | `audir8lmsevo2gt3` | ✅ calibrated: 27 panels named, 21 zones, stripes continue on the rear quarters |
+| BMW M4 GT3 | `bmwm4gt3` | ✅ calibrated: 23 panels named, 21 zones |
+| Chevrolet Corvette Z06 GT3.R | `chevyvettez06rgt3` | ✅ calibrated: 29 panels named, 20 zones, stripes continue on the rear quarters |
+| Ferrari 296 GT3 | `ferrari296gt3` | ✅ calibrated: 22 panels named, 21 zones, stripes continue on the rear quarters |
+| Lamborghini Huracán GT3 EVO | `lamborghinievogt3` | ✅ calibrated: 26 panels named, 21 zones, stripes continue on the front fenders |
+| Lamborghini Temerario GT3 | `lamborghinitemerariogt3` | ✅ calibrated: 32 panels named, 21 zones, stripes continue on the rear quarters |
+| Acura ARX-06 GTP | `acuraarx06gtp` | ✅ calibrated: 34 panels named, 21 zones (no `wing_centre`: the fin splits the wing) |
+| Aston Martin Valkyrie | `amvalkyriegtp` | ✅ calibrated: 24 panels named, 22 zones (no `wing_centre`: the fin splits the wing) |
+| BMW M Hybrid V8 | `bmwlmdh` | ✅ calibrated: 34 panels named, 20 zones (no `wing_centre`: the fin splits the wing) |
+| Ferrari 499P | `ferrari499p` | ✅ calibrated: 29 panels named, 19 zones, wordmark on the lower rear wing |
+| Porsche 963 GTP | `porsche963gtp` | ✅ calibrated: 31 panels named, 22 zones (no `wing_centre`: the fin splits the wing) |
 | Mazda MX-5 Cup (2016) | `mx5 mx52016` | ⚠️ islands computed (36), panel map to fill with screenshots |
 
 A new car takes one calibration session with the `calibrate` skill ([docs/new-car.md](docs/new-car.md))

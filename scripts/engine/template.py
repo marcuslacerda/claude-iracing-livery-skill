@@ -17,9 +17,9 @@ ROLES: dict[str, list[list[str]]] = {
     # each role: a list of alternatives; an alternative is a list of substrings that must ALL match
     "mask": [["mask"]],
     "wire": [["wire"]],
-    "spec_r_base": [["red_channel", "base_paint"], ["metallic", "base"], ["metal_bg"]],
-    "spec_g_base": [["green_channel", "base_paint"], ["roughness", "base"], ["roughness_paint"], ["rough_bg"]],
-    "spec_b_base": [["blue_channel", "base_paint"], ["clearcoat", "base"], ["blue_channel_clearcoat.png"], ["clearcoat_clearcoat"]],
+    "spec_r_base": [["red_channel", "base_paint"], ["metallic", "base"], ["metal_bg"], ["red_channel", "body"]],
+    "spec_g_base": [["green_channel", "base_paint"], ["roughness", "base"], ["roughness_paint"], ["rough_bg"], ["green_channel", "body"], ["green_channel", "car_paint"]],
+    "spec_b_base": [["blue_channel", "base_paint"], ["clearcoat", "base"], ["blue_channel_clearcoat.png"], ["clearcoat_clearcoat"], ["blue_channel", "body"]],
     "spec_r_parts": [["red_channel", "parts"], ["metallic", "parts"]],
     "spec_g_parts": [["green_channel", "parts"], ["roughness", "parts"]],
     "spec_b_parts": [["blue_channel", "parts"], ["clearcoat", "parts"]],

@@ -93,6 +93,7 @@ Cars:
 | Ferrari 296 GT3 | `ferrari296gt3` | ✅ calibrated: 22 panels named, 21 zones, stripes continue on the rear quarters |
 | Lamborghini Huracán GT3 EVO | `lamborghinievogt3` | ✅ calibrated: 26 panels named, 21 zones, stripes continue on the front fenders |
 | Lamborghini Temerario GT3 | `lamborghinitemerariogt3` | ✅ calibrated: 32 panels named, 21 zones, stripes continue on the rear quarters |
+| Acura ARX-06 GTP | `acuraarx06gtp` | ✅ calibrated: 34 panels named, 21 zones (no `wing_centre`: the fin splits the wing) |
 | Mazda MX-5 Cup (2016) | `mx5 mx52016` | ⚠️ islands computed (36), panel map to fill with screenshots |
 
 A new car takes one calibration session with the `calibrate` skill ([docs/new-car.md](docs/new-car.md))

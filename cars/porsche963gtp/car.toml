@@ -1,0 +1,124 @@
+# Porsche 963 GTP: calibration (evidence per island in panels.md).
+#
+# Coordinates on the 2048x2048 template, origin top-left: nose = small x, car left = large y.
+# Left side upright, right side its mirror image drawn upside down: y' = 2216 - y.
+
+[car]
+slug = "porsche963gtp"
+car_path = "porsche963gtp"
+car_id = 174
+name = "Porsche 963 GTP"
+template_psd = "Porsche 963 GTP.psd"
+min_island_area = 6000
+size = 2048
+status = "calibrated"
+
+[axes]
+length = [40, 2047]
+centre_y = 1108
+
+# name -> island number (as in islands_map.png) + a seed pixel inside it. `clip` = part of a bigger island.
+[islands]
+side_l        = { id = 7, seed = [1526, 1885] }
+side_r        = { id = 6, seed = [1526, 329] }
+wheel_panel_l = { id = 1, seed = [474, 1594], clip = [385, 1474, 686, 1677] }
+wheel_panel_r = { id = 1, seed = [474, 620], clip = [385, 537, 686, 740] }
+duct_l        = { id = 24, seed = [1169, 1979] }
+duct_r        = { id = 25, seed = [1173, 236] }
+fender_low_l  = { id = 33, seed = [324, 1540] }
+fender_low_r  = { id = 32, seed = [324, 673] }
+hood          = { id = 2, seed = [442, 1097] }
+hood_panel    = { id = 1, seed = [705, 1023], clip = [617, 921, 908, 1294] }
+fender_l      = { id = 26, seed = [941, 1408] }
+fender_r      = { id = 27, seed = [956, 803] }
+banner        = { id = 20, seed = [994, 1083] }
+cabin         = { id = 1, seed = [1589, 1255], clip = [1043, 807, 2044, 1407] }
+roof_scoop    = { id = 37, seed = [1903, 1065] }
+deck_side_l   = { id = 5, seed = [1463, 1663] }
+deck_side_r   = { id = 4, seed = [1194, 534] }
+deck_l        = { id = 13, seed = [1810, 1627] }
+deck_r        = { id = 14, seed = [1810, 587] }
+fender_top_l  = { id = 17, seed = [1207, 1510] }
+fender_top_r  = { id = 18, seed = [1208, 705] }
+fin_l         = { id = 9, seed = [368, 106] }
+fin_r         = { id = 8, seed = [156, 453] }
+fin_end_l     = { id = 31, seed = [517, 54] }
+fin_end_r     = { id = 30, seed = [209, 304] }
+wing          = { id = 3, seed = [90, 1462] }
+wing_flap     = { id = 12, seed = [215, 1421] }
+endplate_l    = { id = 16, seed = [1975, 1760] }
+endplate_r    = { id = 15, seed = [1975, 453] }
+endplate_in_l = { id = 39, seed = [1575, 118] }
+endplate_in_r = { id = 40, seed = [1444, 118] }
+
+[groups]
+wing_all = ["wing", "wing_flap", "endplate_l", "endplate_r", "endplate_in_l", "endplate_in_r"]
+fins = ["fin_l", "fin_r", "fin_end_l", "fin_end_r"]
+fender_tops = ["fender_top_l", "fender_top_r"]
+tail = ["wing", "wing_flap", "endplate_l", "endplate_r", "endplate_in_l", "endplate_in_r", "fin_l", "fin_r", "fin_end_l", "fin_end_r"]
+accent = ["wing", "wing_flap", "endplate_l", "endplate_r", "endplate_in_l", "endplate_in_r"]
+
+# Islands whose UV position is not where they are on the car: copy the base colour sampled at `sample` (x, y).
+[[fixups]]
+targets = "tail"    # wing and fin sit in the nose half of the UV -> tail colour
+sample = [1950, 1108]
+[[fixups]]
+targets = "fender_tops"    # drawn 365 px too far forward -> their real place
+sample = [1640, 1108]
+
+[sides]
+x_range = [820, 1890]
+louver_offset = [-366, -320]    # the panel behind the front wheel is its own island: side art continues on it with this shift
+[sides.R]
+island = "side_r"
+sill = 213
+belt = 426
+louver = "wheel_panel_r"
+car_down_y = -1
+[sides.L]
+island = "side_l"
+sill = 2003
+belt = 1790
+louver = "wheel_panel_l"
+car_down_y = 1
+
+# centre = template px; rotate = degrees CCW so the art reads correctly on the car; max = fit box (w, h) in px.
+[zones]
+hood           = { centre = [441, 1108], rotate = -90, max = [210, 100], note = "reads from the front" }
+hood_nose      = { centre = [351, 1108], rotate = -90, max = [54, 44], note = "small mark near the nose" }
+roof           = { centre = [1220, 1108], rotate = -90, max = [150, 120], note = "not yet seen with art; an aerial panel and a rail run along the right half" }
+door_r         = { centre = [1311, 287], rotate = 180, max = [164, 66], car_down_y = -1, note = "flank ahead of the round opening on the left; the car has no door panel here" }
+door_l         = { centre = [1311, 1929], rotate = 0, max = [164, 66], car_down_y = 1 }
+door_low_r     = { centre = [1311, 281], rotate = 180, max = [150, 54], car_down_y = -1 }
+door_low_l     = { centre = [1311, 1935], rotate = 0, max = [150, 54], car_down_y = 1 }
+fin_l          = { centre = [345, 83], rotate = 0, max = [252, 112], note = "the largest free area on the side" }
+fin_r          = { centre = [180, 477], rotate = -90, max = [252, 112] }
+engine_cover_l = { centre = [1250, 1352], rotate = 0, max = [154, 40], note = "below the window" }
+engine_cover_r = { centre = [1602, 926], rotate = 180, max = [132, 36], car_down_y = -1, note = "behind the fuel filler; the window reaches lower on this side" }
+wing_left      = { centre = [122, 1836], rotate = 90, max = [172, 54], note = "the fin splits the wing, so art goes left and right of it" }
+wing_right     = { centre = [122, 1584], rotate = 90, max = [150, 54], note = "right of the fin" }
+endplate_l     = { centre = [1972, 1764], rotate = 0, max = [104, 62], note = "below the grip" }
+endplate_r     = { centre = [1972, 450], rotate = 180, max = [104, 62], car_down_y = -1, note = "below the grip" }
+rear_deck_l    = { centre = [1803, 1577], rotate = 90, max = [154, 62], note = "left of the fin, reads from behind" }
+rear_deck_r    = { centre = [1803, 639], rotate = 90, max = [154, 62], note = "right of the fin" }
+number_r       = { centre = [488, 587], rotate = 180, max = [92, 66], car_down_y = -1, note = "keep-out: the sim stamps the start number here" }
+number_l       = { centre = [488, 1629], rotate = 0, max = [92, 66], car_down_y = 1 }
+number_hood    = { centre = [560, 1108], rotate = -90, max = [98, 68], note = "keep-out: the sim stamps the start number here" }
+led_r          = { centre = [584, 614], rotate = 180, max = [74, 62], car_down_y = -1, note = "keep-out: LED number" }
+led_l          = { centre = [584, 1602], rotate = 0, max = [74, 62], car_down_y = 1 }
+
+[pairs]
+doors = ["door_r", "door_l"]
+doors_low = ["door_low_r", "door_low_l"]
+number = ["number_r", "number_l"]
+led = ["led_r", "led_l"]
+wing_ends = ["wing_left", "wing_right"]
+endplates = ["endplate_l", "endplate_r"]
+fins = ["fin_l", "fin_r"]
+rear_deck = ["rear_deck_l", "rear_deck_r"]
+
+[preview_crops]
+hood = [270, 670, 1110, 1545]
+flank_left = [810, 1750, 1910, 2045]
+wing = [0, 1350, 270, 2048]
+fin = [0, 0, 670, 830]

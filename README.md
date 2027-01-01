@@ -91,6 +91,7 @@ Cars:
 | BMW M4 GT3 | `bmwm4gt3` | ✅ calibrated: 23 panels named, 21 zones |
 | Chevrolet Corvette Z06 GT3.R | `chevyvettez06rgt3` | ✅ calibrated: 29 panels named, 20 zones, stripes continue on the rear quarters |
 | Ferrari 296 GT3 | `ferrari296gt3` | ✅ calibrated: 22 panels named, 21 zones, stripes continue on the rear quarters |
+| Lamborghini Huracán GT3 EVO | `lamborghinievogt3` | ✅ calibrated: 26 panels named, 21 zones, stripes continue on the front fenders |
 | Mazda MX-5 Cup (2016) | `mx5 mx52016` | ⚠️ islands computed (36), panel map to fill with screenshots |
 
 A new car takes one calibration session with the `calibrate` skill ([docs/new-car.md](docs/new-car.md))

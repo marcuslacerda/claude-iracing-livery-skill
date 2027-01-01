@@ -96,6 +96,7 @@ Cars:
 | Acura ARX-06 GTP | `acuraarx06gtp` | ✅ calibrated: 34 panels named, 21 zones (no `wing_centre`: the fin splits the wing) |
 | Aston Martin Valkyrie | `amvalkyriegtp` | ✅ calibrated: 24 panels named, 22 zones (no `wing_centre`: the fin splits the wing) |
 | BMW M Hybrid V8 | `bmwlmdh` | ✅ calibrated: 34 panels named, 20 zones (no `wing_centre`: the fin splits the wing) |
+| Ferrari 499P | `ferrari499p` | ✅ calibrated: 29 panels named, 19 zones, wordmark on the lower rear wing |
 | Mazda MX-5 Cup (2016) | `mx5 mx52016` | ⚠️ islands computed (36), panel map to fill with screenshots |
 
 A new car takes one calibration session with the `calibrate` skill ([docs/new-car.md](docs/new-car.md))

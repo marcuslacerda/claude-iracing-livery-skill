@@ -1,6 +1,6 @@
 # Aston Martin Vantage GT3 EVO: panel map (car_id 206, CarPath `amvantageevogt3`)
 
-Numbering = `islands_map.png`, written by `paint.py prepare` to the workspace (template px, origin top-left). ✅ = seen in the sim with a labelled grid on every
+Numbering = `islands_map.png` (template px, origin top-left). ✅ = seen in the sim with a labelled grid on every
 island, which also shows the reading direction. Offsets are read off screenshots, good to about 10-15 px.
 
 | # | Panel | bbox (x0,y0 – x1,y1) | Conf. | Notes |

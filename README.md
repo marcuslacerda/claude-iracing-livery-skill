@@ -89,6 +89,7 @@ Cars:
 | Aston Martin Vantage GT3 EVO | `amvantageevogt3` | ✅ calibrated: 29 panels named, 20 zones |
 | Audi R8 LMS GT3 EVO II | `audir8lmsevo2gt3` | ✅ calibrated: 27 panels named, 21 zones, stripes continue on the rear quarters |
 | BMW M4 GT3 | `bmwm4gt3` | ✅ calibrated: 23 panels named, 21 zones |
+| Chevrolet Corvette Z06 GT3.R | `chevyvettez06rgt3` | ✅ calibrated: 29 panels named, 20 zones, stripes continue on the rear quarters |
 | Mazda MX-5 Cup (2016) | `mx5 mx52016` | ⚠️ islands computed (36), panel map to fill with screenshots |
 
 A new car takes one calibration session with the `calibrate` skill ([docs/new-car.md](docs/new-car.md))
